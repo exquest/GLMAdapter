@@ -137,6 +137,56 @@ model_list:
       # tiny and unproven.
       max_tokens: 4096
 
+  # ---- Together serverless routes added 2026-12-30 ----
+  # Prices are the list prices recorded on the date shown, not re-read from the
+  # catalog on 2026-12-30. Where no context size is given, none was recorded.
+
+  - model_name: kimi-k3.1-pro                 # name clients request
+    litellm_params:
+      model: together_ai/moonshotai/Kimi-K3.1-Pro
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice"]  # let tool-call parameters through
+      # 1M context; $2.00 in / $10.00 out (2026-12-20). Moonshot's successor to
+      # Kimi-K3, at two thirds of its price. Same headroom as kimi-k3: reasoning
+      # plus long output.
+      max_tokens: 32768
+
+  - model_name: deepseek-v4.1-flash-1214      # name clients request
+    litellm_params:
+      model: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+      # $0.24 in / $0.96 out (2026-12-20). The dated 1214 build of V4.1 Flash,
+      # cheaper than the undated deepseek-v4.1-flash above, which stays for
+      # clients that still ask for it.
+      max_tokens: 16384
+
+  - model_name: minimax-m3.1-flash            # name clients request
+    litellm_params:
+      model: together_ai/MiniMaxAI/MiniMax-M3.1-Flash
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+      # 1M context; $0.15 in / $0.60 out (2026-12-20). MiniMax's flash tier.
+      # Reasons by default, so the empty-content guard matters here too.
+      max_tokens: 16384
+
+  - model_name: inkling-2-small               # name clients request
+    litellm_params:
+      model: together_ai/thinkingmachines/Inkling-2-Small
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+      # $0.30 in / $1.00 out (2026-12-20). Thinking Machines' Inkling 2 Small.
+      max_tokens: 16384
+
+  - model_name: qwen4-max                     # name clients request
+    litellm_params:
+      model: together_ai/Qwen/Qwen4-Max
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+      # 1M context; $1.05 in / $3.15 out (2026-11-21). Alibaba's Qwen4 flagship.
+      # Together serves it as a stream only: send "stream": true.
+      max_tokens: 16384
+
   # ---- The three pricier Qwen tiers: off until you uncomment them and restart ----
   # - model_name: qwen3.8-2.4t                # name clients request
   #   litellm_params:

@@ -12,7 +12,9 @@ pick by model name (`glm-5.2`, `glm-5.3`, `glm-5.3-flash`, `deepseek-v4-pro`, `k
 
 Nine more Together routes were added on 2026-11-18: DeepSeek's two flash tiers,
 Qwen3.7-Plus and Qwen3.5-9B, MiniMax-M3, Inkling, Muse Glimmer 30B, GPT-OSS 120B
-and Tev1-4B. [All routes](#all-routes) lists every name the proxy answers to.
+and Tev1-4B. Five more were added on 2026-12-30: Kimi-K3.1-Pro, the dated 1214
+build of DeepSeek-V4.1-Flash, MiniMax-M3.1-Flash, Inkling 2 Small and Qwen4-Max.
+[All routes](#all-routes) lists every name the proxy answers to.
 
 ```
 OpenAI clients (codex, aider, scripts) ──► http://localhost:4000/v1  ─┐
@@ -52,10 +54,15 @@ until a client asks for it.
 | `muse-glimmer-30b` | `meta-models/Muse-Glimmer-30B` | 128K | $0.35 / $1.50 (2026-09-25) |
 | `gpt-oss-120b` | `openai/gpt-oss-120b` | 128K | $0.15 / $0.60 (2026-09-25) |
 | `tev1-4b` | `together/Tev1-4B-experimental` | 32K | $0.042 / $0 (2026-09-25) |
+| `kimi-k3.1-pro` | `moonshotai/Kimi-K3.1-Pro` | 1M | $2.00 / $10.00 (2026-12-20) |
+| `deepseek-v4.1-flash-1214` | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | not recorded | $0.24 / $0.96 (2026-12-20) |
+| `minimax-m3.1-flash` | `MiniMaxAI/MiniMax-M3.1-Flash` | 1M | $0.15 / $0.60 (2026-12-20) |
+| `inkling-2-small` | `thinkingmachines/Inkling-2-Small` | not recorded | $0.30 / $1.00 (2026-12-20) |
+| `qwen4-max` | `Qwen/Qwen4-Max` | 1M | $1.05 / $3.15 (2026-11-21) |
 
 The prices are what Together listed on the date shown, not a live quote: check
-the catalog before you rely on one. `qwen3.7-plus` is served as a stream only,
-so send `"stream": true`.
+the catalog before you rely on one. `qwen3.7-plus` and `qwen4-max` are served as
+a stream only, so send `"stream": true`.
 
 Three pricier Qwen tiers (`qwen3.8-2.4t`, `qwen3.8-flash`, `qwen3.7-max`) sit in
 `litellm.config.yaml` commented out. Uncomment one and restart to serve it.
