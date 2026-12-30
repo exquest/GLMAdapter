@@ -1,5 +1,5 @@
 # GLMAdapter — LiteLLM proxy config for Together AI models (GLM, Kimi, DeepSeek,
-# Qwen, MiniMax, Inkling, Muse, GPT-OSS; the README lists every route).
+# Qwen, MiniMax, Inkling, Muse; the README lists every route).
 # One proxy, one key, N models: clients pick by model name.
 # The key is NEVER inlined: api_key uses os.environ/ indirection; run.sh
 # resolves the value from your OS secret store (or .env) at launch.
@@ -43,16 +43,18 @@ model_list:
       # ($1.40 in / $4.40 out per 1M, 2026-09 catalog); same empty-content guard.
       max_tokens: 16384
 
-  - model_name: deepseek-v4-pro               # name clients request
-    litellm_params:
-      model: together_ai/deepseek-ai/DeepSeek-V4-Pro-0813  # 1M context; the 0813 build (not the 512K un-suffixed listing)
-      api_key: os.environ/TOGETHER_API_KEY
-      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
-      # Reasoning model (verified 2026-09-08: reasoning_content present). Together
-      # ACCEPTS reasoning_effort (200) but low did not observably suppress reasoning
-      # in a one-shot probe -- passed through, not relied on. $1.32 in / $3.96 out
-      # per 1M (2026-09 catalog). New provider family on this proxy.
-      max_tokens: 16384
+  # RETIRED 2026-12-30: Together answers 404 "Model not found" for this
+  # model. No DeepSeek Pro route replaces it here.
+  # - model_name: deepseek-v4-pro               # name clients request
+  #   litellm_params:
+  #     model: together_ai/deepseek-ai/DeepSeek-V4-Pro-0813  # 1M context; the 0813 build (not the 512K un-suffixed listing)
+  #     api_key: os.environ/TOGETHER_API_KEY
+  #     allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+  #     # Reasoning model (verified 2026-09-08: reasoning_content present). Together
+  #     # ACCEPTS reasoning_effort (200) but low did not observably suppress reasoning
+  #     # in a one-shot probe -- passed through, not relied on. $1.32 in / $3.96 out
+  #     # per 1M (2026-09 catalog). New provider family on this proxy.
+  #     max_tokens: 16384
 
   # ---- Together serverless routes added 2026-09-25 (qwen3.7-plus on 2026-10-14) ----
   # Same empty-content guard as above: max_tokens covers reasoning AND the answer.
@@ -67,14 +69,16 @@ model_list:
       # 1M context; $0.30 in / $1.20 out (2026-09-25). DeepSeek family, the V4.1 flash tier.
       max_tokens: 16384
 
-  - model_name: deepseek-v4-flash             # name clients request
-    litellm_params:
-      model: together_ai/deepseek-ai/DeepSeek-V4-Flash-0731
-      api_key: os.environ/TOGETHER_API_KEY
-      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
-      # 1M context; $0.14 in / $0.28 out (2026-09-25). The 0731 V4 flash build:
-      # older than V4.1 Flash, kept for its price.
-      max_tokens: 16384
+  # RETIRED 2026-12-30: Together answers 400 "Endpoint has no deployments configured for routing" for this
+  # model. deepseek-v4.1-flash-1214 is the cheap DeepSeek route now.
+  # - model_name: deepseek-v4-flash             # name clients request
+  #   litellm_params:
+  #     model: together_ai/deepseek-ai/DeepSeek-V4-Flash-0731
+  #     api_key: os.environ/TOGETHER_API_KEY
+  #     allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+  #     # 1M context; $0.14 in / $0.28 out (2026-09-25). The 0731 V4 flash build:
+  #     # older than V4.1 Flash, kept for its price.
+  #     max_tokens: 16384
 
   - model_name: qwen3.7-plus                  # name clients request
     litellm_params:
@@ -95,21 +99,25 @@ model_list:
       # serverless listing; the -FP8 id is dedicated-endpoint only).
       max_tokens: 8192
 
-  - model_name: minimax-m3                    # name clients request
-    litellm_params:
-      model: together_ai/MiniMaxAI/MiniMax-M3
-      api_key: os.environ/TOGETHER_API_KEY
-      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
-      # 512K context; $0.30 in / $1.20 out (2026-09-25). MiniMax family.
-      max_tokens: 16384
+  # RETIRED 2026-12-30: Together answers 400 "Endpoint has no deployments configured for routing" for this
+  # model. minimax-m3.1-flash is the MiniMax route now.
+  # - model_name: minimax-m3                    # name clients request
+  #   litellm_params:
+  #     model: together_ai/MiniMaxAI/MiniMax-M3
+  #     api_key: os.environ/TOGETHER_API_KEY
+  #     allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+  #     # 512K context; $0.30 in / $1.20 out (2026-09-25). MiniMax family.
+  #     max_tokens: 16384
 
-  - model_name: inkling                       # name clients request
-    litellm_params:
-      model: together_ai/thinkingmachines/Inkling
-      api_key: os.environ/TOGETHER_API_KEY
-      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
-      # 512K context; $1.00 in / $4.05 out (2026-09-25). Thinking Machines' Inkling (FP4 serving).
-      max_tokens: 16384
+  # RETIRED 2026-12-30: Together answers 404 "Model not found" for this
+  # model. inkling-2-small is the Inkling route now.
+  # - model_name: inkling                       # name clients request
+  #   litellm_params:
+  #     model: together_ai/thinkingmachines/Inkling
+  #     api_key: os.environ/TOGETHER_API_KEY
+  #     allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+  #     # 512K context; $1.00 in / $4.05 out (2026-09-25). Thinking Machines' Inkling (FP4 serving).
+  #     max_tokens: 16384
 
   - model_name: muse-glimmer-30b              # name clients request
     litellm_params:
@@ -119,25 +127,81 @@ model_list:
       # 128K context; $0.35 in / $1.50 out (2026-09-25). Meta's Muse Glimmer 30B.
       max_tokens: 8192
 
-  - model_name: gpt-oss-120b                  # name clients request
+  # RETIRED 2026-12-30: Together answers 404 "Model not found" for this
+  # model. No route replaces it here.
+  # - model_name: gpt-oss-120b                  # name clients request
+  #   litellm_params:
+  #     model: together_ai/openai/gpt-oss-120b
+  #     api_key: os.environ/TOGETHER_API_KEY
+  #     allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+  #     # 128K context; $0.15 in / $0.60 out (2026-09-25). OpenAI's open-weight GPT-OSS 120B,
+  #     # served by Together.
+  #     max_tokens: 8192
+
+  # RETIRED 2026-12-30: Together answers 404 "Model not found" for this
+  # model. No route replaces it here.
+  # - model_name: tev1-4b                       # name clients request
+  #   litellm_params:
+  #     model: together_ai/together/Tev1-4B-experimental
+  #     api_key: os.environ/TOGETHER_API_KEY
+  #     allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+  #     # 32K context; $0.042 in / $0 out (2026-09-25). Together's experimental 4B model:
+  #     # tiny and unproven.
+  #     max_tokens: 4096
+
+  # ---- Together serverless routes added 2026-12-30 ----
+  # Prices are the list prices recorded on the date shown, not re-read from the
+  # catalog on 2026-12-30. Where no context size is given, none was recorded.
+
+  - model_name: kimi-k3.1-pro                 # name clients request
     litellm_params:
-      model: together_ai/openai/gpt-oss-120b
+      model: together_ai/moonshotai/Kimi-K3.1-Pro
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice"]  # let tool-call parameters through
+      # 1M context; $2.00 in / $10.00 out (2026-12-20). Moonshot's successor to
+      # Kimi-K3, at two thirds of its price. Same headroom as kimi-k3: reasoning
+      # plus long output.
+      max_tokens: 32768
+
+  - model_name: deepseek-v4.1-flash-1214      # name clients request
+    litellm_params:
+      model: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214
       api_key: os.environ/TOGETHER_API_KEY
       allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
-      # 128K context; $0.15 in / $0.60 out (2026-09-25). OpenAI's open-weight GPT-OSS 120B,
-      # served by Together.
-      max_tokens: 8192
+      # $0.24 in / $0.96 out (2026-12-20). The dated 1214 build of V4.1 Flash,
+      # cheaper than the undated deepseek-v4.1-flash above, which stays for
+      # clients that still ask for it.
+      max_tokens: 16384
 
-  - model_name: tev1-4b                       # name clients request
+  - model_name: minimax-m3.1-flash            # name clients request
     litellm_params:
-      model: together_ai/together/Tev1-4B-experimental
+      model: together_ai/MiniMaxAI/MiniMax-M3.1-Flash
       api_key: os.environ/TOGETHER_API_KEY
       allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
-      # 32K context; $0.042 in / $0 out (2026-09-25). Together's experimental 4B model:
-      # tiny and unproven.
-      max_tokens: 4096
+      # 1M context; $0.15 in / $0.60 out (2026-12-20). MiniMax's flash tier.
+      # Reasons by default, so the empty-content guard matters here too.
+      max_tokens: 16384
 
-  # ---- The three pricier Qwen tiers: off until you uncomment them and restart ----
+  - model_name: inkling-2-small               # name clients request
+    litellm_params:
+      model: together_ai/thinkingmachines/Inkling-2-Small
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+      # $0.30 in / $1.00 out (2026-12-20). Thinking Machines' Inkling 2 Small.
+      max_tokens: 16384
+
+  - model_name: qwen4-max                     # name clients request
+    litellm_params:
+      model: together_ai/Qwen/Qwen4-Max
+      api_key: os.environ/TOGETHER_API_KEY
+      allowed_openai_params: ["tools", "tool_choice", "reasoning_effort"]
+      # 1M context; $1.05 in / $3.15 out (2026-11-21). Alibaba's Qwen4 flagship.
+      # Together serves it as a stream only: send "stream": true.
+      max_tokens: 16384
+
+  # ---- Pricier Qwen tiers: off until you uncomment them and restart ----
+  # RETIRED 2026-12-30: Together answers 404 "Model not found" for this
+  # model. Uncommenting it will not serve it. qwen4-max is the Qwen flagship now.
   # - model_name: qwen3.8-2.4t                # name clients request
   #   litellm_params:
   #     model: together_ai/Qwen/Qwen3.8-2.4T-A95B
